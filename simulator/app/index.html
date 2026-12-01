@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rubbish Wrangler Simulator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E4D2B'/><path d='M10 11h12l-1.2 14h-9.6z M9 9h14' stroke='%23E2C276' stroke-width='2.4' fill='none' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><b>Rubbish Wrangler</b><span class="sub">simulator</span></div>
+  <span id="conn" class="badge off">connecting</span>
+  <div class="stats">
+    <span class="stat">mode <b id="mode">manual</b></span>
+    <span class="stat">GPS <b id="gps-fix">–</b></span>
+    <span class="stat">battery <b id="batt">–</b> <span class="dim" id="soc"></span></span>
+    <span class="stat">litter <b id="litter-hdr">–</b></span>
+  </div>
+  <div class="actions">
+    <button id="btn-hint" class="ghost" type="button" aria-label="Show help" title="Help">?</button>
+    <button id="btn-reset" class="ghost" type="button" title="Reset the robot and re-scatter the litter">Reset</button>
+    <button id="btn-estop" class="estop" type="button">E-STOP</button>
+  </div>
+</header>
+<div id="estop-banner" class="banner estop-banner hidden" role="button" tabindex="0"></div>
+<div id="jam-banner" class="banner jam-banner hidden">JAM: litter is stuck at the ramp. Start the conveyor to clear it.</div>
+
+<main class="grid">
+  <section class="card" id="p-map" style="grid-area: map">
+    <div class="card-h"><h2>Map: GPS, path, litter</h2>
+      <div class="chips" role="group" aria-label="Sensor overlay">
+        <label class="chip"><input type="checkbox" id="ov-lidar" checked><span>LiDAR rays</span></label>
+        <label class="chip"><input type="checkbox" id="ov-us" checked><span>Ultrasonic</span></label>
+        <label class="chip"><input type="checkbox" id="ov-tof" checked><span>ToF</span></label>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="map" class="sq"></canvas>
+      <div id="focus-hint" class="focus-hint hidden">Click here to drive (WASD / arrows)</div>
+      <div id="nodata" class="nodata hidden">no telemetry</div>
+    </div>
+    <p class="legend"><i class="lg can"></i>can <i class="lg bottle"></i>bottle <i class="lg cup"></i>cup <i class="lg wrapper"></i>wrapper &nbsp; 20 m field, 2 obstacles</p>
+  </section>
+
+  <section class="card controls" id="p-ctrl" style="grid-area: ctrl">
+    <div class="card-h"><h2>Drive and collect</h2><span class="dim" id="pad-state"></span></div>
+    <div class="joy-wrap"><div id="joy" class="joy" aria-label="Virtual joystick"><div id="joy-knob" class="knob"></div></div></div>
+    <div class="row buttons">
+      <button id="btn-fwd" type="button">▲ forward</button>
+      <button id="btn-back" type="button">▼ back</button>
+      <button id="btn-stop" type="button">■ stop</button>
+    </div>
+    <div class="row slider"><label for="sw">sweeper</label><input type="range" id="sw" min="-1" max="1" step="0.05" value="0"><output id="sw-v">0.00</output></div>
+    <div class="row slider"><label for="cv">conveyor</label><input type="range" id="cv" min="-1" max="1" step="0.05" value="0"><output id="cv-v">0.00</output></div>
+    <div class="row"><button id="btn-collect" type="button" class="gold">Start collecting</button></div>
+    <div class="row checks">
+      <label><input type="checkbox" id="en-left" checked> left driver enabled</label>
+      <label><input type="checkbox" id="en-right" checked> right driver enabled</label>
+    </div>
+    <p class="hint">Keyboard: WASD or arrow keys. Touch: joystick. Gamepad: left stick.</p>
+  </section>
+
+  <section class="card" id="p-litter" style="grid-area: litter">
+    <div class="card-h"><h2>Litter collected</h2></div>
+    <div class="big"><b id="lit-n">–</b><span class="dim"> / <span id="lit-t">–</span></span><span class="pct" id="lit-pct"></span></div>
+    <div class="meter"><div id="lit-bar"></div></div>
+    <p class="hint" id="lit-status">Needs the sweeper on, the conveyor on, and the robot moving forward.</p>
+  </section>
+
+  <section class="card" id="p-gauges" style="grid-area: gauges">
+    <div class="card-h"><h2>Drive motors, sweeper, conveyor</h2></div>
+    <canvas id="gauges"></canvas>
+  </section>
+
+  <section class="card" id="p-robot" style="grid-area: robot">
+    <div class="card-h"><h2>Robot top-down and proximity</h2></div>
+    <canvas id="robot" class="wide"></canvas>
+  </section>
+
+  <section class="card" id="p-lidar" style="grid-area: lidar">
+    <div class="card-h"><h2>2-D LiDAR (RPLiDAR C1, 360°, 12 m)</h2></div>
+    <canvas id="lidar" class="wide"></canvas>
+  </section>
+
+  <section class="card" id="p-cams" style="grid-area: cams">
+    <div class="card-h"><h2>Cameras (2 USB)</h2></div>
+    <div id="cams" class="cams"></div>
+  </section>
+
+  <section class="card" id="p-sensors" style="grid-area: sensors">
+    <div class="card-h"><h2>Sensors</h2></div>
+    <div id="sensors" class="sensors"></div>
+  </section>
+</main>
+
+<div id="intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+  <div class="dialog">
+    <h2 id="intro-h">Drive the Rubbish Wrangler</h2>
+    <p>A simulation of the robot and the sensors that will enable autonomy. These are not live robot readings.</p>
+    <ul>
+      <li><b>Drive:</b> WASD or arrow keys, the on-screen joystick on touch screens, or a gamepad's left stick.</li>
+      <li><b>Collect litter:</b> start the sweeper and the conveyor, then drive forward so items pass through the 0.5 m intake. Without the conveyor, items jam.</li>
+      <li><b>E-stop:</b> press it, then release it, then software-unlock it before you can drive again.</li>
+    </ul>
+    <button id="intro-ok" type="button" class="gold">Got it</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

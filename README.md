@@ -37,3 +37,21 @@ bundle exec jekyll serve
 ## Incoming material
 
 `_incoming/` is git-ignored. It is the drop folder for new renders, diagrams, BOMs and so on that are waiting to go into the site.
+
+## 3D CAD viewer (Design page)
+
+The model is `assets/cad/robot.glb`, made from the Onshape export:
+
+1. Export the top-level assembly from Onshape as **GLTF** (one file). Suppress the fasteners first.
+2. Optimize it with `node tools/cad/optimize.mjs <export.gltf> assets/cad/robot.glb`. The script uses `@gltf-transform/core`, `@gltf-transform/functions`, `@gltf-transform/extensions` and `meshoptimizer`. It simplifies and compresses the model and rotates it from Onshape's Z-up to Y-up.
+
+Part labels and subsystem colors come from the Onshape part names. Tidy names or regroup parts in the `RENAME` and `SUBSYSTEM_RULES` lists at the top of `assets/js/cad-viewer.js`. three.js r160 is vendored in `assets/vendor/three/` (MIT).
+
+## Simulator
+
+`simulator/app/` is a standalone static app, also embeddable as an iframe. Its main files:
+
+- `sim.js`: the robot model.
+- `transport.js`: chooses where telemetry comes from. The default is the in-browser sim; `?ws=ws://host:8765/ws` connects to the `trashbot-control` FastAPI server (or the real robot bridge) using the same JSON contract.
+
+Tests: `cd tools/sim-tests && node --test`.

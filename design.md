@@ -6,6 +6,12 @@ lede: The robot drives over litter instead of reaching for it. Nothing has to be
 permalink: /design/
 ---
 
+## Explore the model
+
+The full CAD assembly. Spin it around, pull it apart with the exploded view, or click any part to see what it is.
+
+{% include cad-viewer.html %}
+
 ## How litter moves through the robot
 
 {% include litter-path.html %}

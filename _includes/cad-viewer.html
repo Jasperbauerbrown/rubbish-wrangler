@@ -1,0 +1,23 @@
+{% comment %}Interactive 3D CAD viewer. Model: assets/cad/robot.glb (regenerate with tools/cad/optimize.mjs).{% endcomment %}
+<div class="cad" data-src="{{ '/assets/cad/robot.glb' | relative_url }}">
+  <div class="cad-stage">
+    <div class="cad-status" role="status">Loading 3D model…</div>
+  </div>
+  <div class="cad-bar">
+    <div class="cad-info" aria-live="polite"></div>
+    <div class="cad-tools">
+      <label class="cad-range">Exploded view <input class="cad-explode" type="range" min="0" max="100" value="0"></label>
+      <button type="button" class="cad-spin" aria-pressed="false">Spin parts</button>
+      <button type="button" class="cad-reset">Reset</button>
+    </div>
+  </div>
+  <div class="cad-legend" aria-label="Highlight a subsystem"></div>
+  <p class="cad-help">Drag to rotate · scroll or pinch to zoom · right-drag or two-finger drag to pan · click a part to identify it · click a subsystem to highlight it</p>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "{{ '/assets/vendor/three/build/three.module.min.js' | relative_url }}",
+  "three/addons/": "{{ '/assets/vendor/three/examples/jsm/' | relative_url }}"
+} }
+</script>
+<script type="module" src="{{ '/assets/js/cad-viewer.js' | relative_url }}"></script>
