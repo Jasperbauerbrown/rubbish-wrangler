@@ -4,4 +4,4 @@ _site/
 _incoming/*
 !_incoming/README.txt
 Gemfile.lock
-vendor/
+/vendor/
