@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:image" content="{{ '/assets/img/home-cad-isometric.png' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E4D2B'/><path d='M10 11h12l-1.2 14h-9.6z M9 9h14' stroke='%23E2C276' stroke-width='2.4' fill='none' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true"></span>Rubbish Wrangler</a>
+      <nav class="nav" aria-label="Main">
+        {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% if page.hero %}{% include hero.html %}{% else %}
+  <div class="pagehead"><div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow | default: "Rubbish Wrangler" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div></div>
+  {% endif %}
+
+  <main class="wrap content">
+    {{ content }}
+    {% assign idx = 0 %}{% for item in site.data.nav %}{% if item.url == page.url %}{% assign idx = forloop.index %}{% endif %}{% endfor %}
+    {% if idx > 0 and idx < site.data.nav.size %}{% assign next = site.data.nav[idx] %}
+    <a class="nextpage" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.title }} →</a>
+    {% endif %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><b>Rubbish Wrangler</b> · Mechanical Engineering senior design · Colorado State University · 2026</p>
+      <p>Trevor Olsen · Ryan Foster · John Luera · Safwan Ahmad · Jasper Bauer-Brown</p>
+    </div>
+  </footer>
+</body>
+</html>

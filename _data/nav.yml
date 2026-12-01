@@ -1,0 +1,15 @@
+# Top navigation, in order. Add a page here after creating its .md file.
+- title: Home
+  url: /
+- title: Problem
+  url: /problem/
+- title: Design
+  url: /design/
+- title: Electrical
+  url: /electrical/
+- title: Testing
+  url: /testing/
+- title: Business
+  url: /business/
+- title: Team
+  url: /team/

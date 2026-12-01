@@ -1,0 +1,5 @@
+<div class="flow" role="list">
+{% for s in site.data.project.litter_path %}
+  <div class="flow-step" role="listitem"><span class="flow-num">{{ forloop.index }}</span><div class="flow-h">{{ s.title }}</div><div class="flow-d">{{ s.text }}</div></div>
+{% endfor %}
+</div>

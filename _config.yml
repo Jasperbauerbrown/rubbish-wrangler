@@ -1,0 +1,16 @@
+title: Rubbish Wrangler
+tagline: A robot for post-event litter collection
+description: Rubbish Wrangler is a CSU Mechanical Engineering senior design project that sweeps event litter into an onboard bag.
+baseurl: "/rubbish-wrangler"   # must match the GitHub repo name
+url: ""
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: false
+exclude:
+  - README.md
+  - _incoming/
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

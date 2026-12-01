@@ -1,0 +1,69 @@
+# Numbers and lists shown in the widgets across the site.
+# Edit here; every page that uses them updates.
+
+problem_stats:
+  - value: "1.5–4.5"
+    unit: tons of trash
+    label: left after a single CSU football tailgate
+  - value: "77"
+    unit: tons of trash
+    label: from one Penn State tailgate
+  - value: "186"
+    unit: tons of trash
+    label: from the Outside Lands music festival
+# TODO: add citations for the three figures above
+
+litter_path:
+  - title: Sweep
+    text: A spinning sweeper with flexible TPU fingers flicks litter up onto the ramp.
+  - title: Ramp
+    text: An adjustable-height ramp guides it onto the conveyor.
+  - title: Lift
+    text: An inclined conveyor carries it up through the frame.
+  - title: Store
+    text: It drops into a trash bag at the rear, which comes off for emptying.
+
+specs:
+  - { key: Frame,   value: 2020 aluminum extrusion }
+  - { key: Drive,   value: "2 rear hub motors, skid steer" }
+  - { key: Intake,  value: 500 mm TPU-finger sweeper }
+  - { key: Lift,    value: Inclined conveyor to rear bag }
+  - { key: Power,   value: "24 V, 20 Ah LiFePO4" }
+  - { key: Control, value: "Jetson Orin Nano; RC + web UI" }
+
+timeline:
+  - when: Early 2026
+    title: Origin
+    text: The first idea was a camera- and sensor-equipped robot arm that patrols parks and trails picking up litter.
+  - when: Feb 2026
+    title: Customer discovery
+    text: Meetings with Starship Robotics, City of Fort Collins Natural Areas and Parks, and CSU faculty narrowed the focus to post-event cleanup at tailgates, parades and festivals.
+  - when: PDR → CDR
+    title: Concept to critical design
+    text: Decision matrices picked a sweeper over a robot arm for speed and simplicity. Feedback at the critical design review added an internal conveyor so litter reliably reaches storage.
+  - when: Oct 2026
+    title: Design freeze
+    text: Two front brushes became one counter-rotating TPU-finger sweeper, with a 500 mm collection width, an adjustable ramp, a rear swing-arm suspension and soft front casters.
+  - when: 7 Nov 2026
+    title: Tailgate field test
+    text: In the first real-world run, lowering the ramp 5 mm on site raised collection from 50% to 85%. The test also exposed a conveyor jam, caster shimmy and a cracked suspension arm.
+  - when: Nov–Dec 2026
+    title: Iterate and demo
+    text: The conveyor belt was flipped rubber-side out, the suspension arm redesigned, and the sweeper drive upgraded to HTD 5M belts and a 12 mm shaft. Final demo at E-Days.
+    current: true
+
+field_test:
+  date: 7 Nov 2026
+  pass_pct: 70
+  runs:
+    - { label: Initial ramp,      detail: 4 of 8 items,  pct: 50 }
+    - { label: Ramp lowered 5 mm, detail: 11 of 13 items, pct: 85 }
+  misses:      # count of missed items by cause, both runs combined
+    - { cause: Sweeper blowback,      count: 3, note: pushed or blown away instead of lifted }
+    - { cause: Too small for sweeper, count: 2, note: too small or flat for the fingers to catch }
+    - { cause: Conveyor jam,          count: 2, note: jammed on the conveyor }
+
+business:
+  - { value: "$2,280", label: total prototype cost }
+  - { value: "$2,891", label: estimated labor savings }   # TODO: per event? per season?
+  - { value: "$5,000", label: won in the CSU Venture Validator program }

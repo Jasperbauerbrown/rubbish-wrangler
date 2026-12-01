@@ -1,0 +1,41 @@
+{% assign ft = site.data.project.field_test %}
+{% assign maxmiss = 0 %}{% for m in ft.misses %}{% if m.count > maxmiss %}{% assign maxmiss = m.count %}{% endif %}{% endfor %}
+{% assign maxmiss = maxmiss | plus: 1 %}
+<div class="chartcard">
+  <div class="chart-title">Collection rate</div>
+  <div class="chart-sub">Tailgate field test · {{ ft.date }} · pass criterion ≥ {{ ft.pass_pct }}% of placed items collected</div>
+  <div class="bars" style="--pass: {{ ft.pass_pct }}%">
+  {% for r in ft.runs %}
+    <div class="bar-row">
+      <div class="bar-lab">{{ r.label }}<small>{{ r.detail }}</small></div>
+      <div class="bar-track">
+        <div class="bar{% if r.pct < ft.pass_pct %} below{% endif %}" style="width: {{ r.pct }}%" tabindex="0" data-tip="{{ r.label }}: {{ r.detail }} collected ({{ r.pct }}%){% if r.pct >= ft.pass_pct %}. Pass.{% else %}. Below the pass line.{% endif %}"></div>
+        <span class="bar-val" style="left: {{ r.pct }}%">{{ r.pct }}%</span>
+        <span class="pass-line">{% if forloop.first %}<span>pass {{ ft.pass_pct }}%</span>{% endif %}</span>
+      </div>
+    </div>
+  {% endfor %}
+    <div class="bar-axis"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div></div>
+  </div>
+</div>
+<div class="chartcard">
+  <div class="chart-title">Why items were missed</div>
+  <div class="chart-sub">Missed items by cause, both runs combined</div>
+  <div class="bars">
+  {% for m in ft.misses %}
+    {% assign w = m.count | times: 100.0 | divided_by: maxmiss %}
+    <div class="bar-row">
+      <div class="bar-lab">{{ m.cause }}</div>
+      <div class="bar-track">
+        <div class="bar" style="width: {{ w }}%" tabindex="0" data-tip="{{ m.count }} item{% if m.count != 1 %}s{% endif %} {{ m.note }}"></div>
+        <span class="bar-val" style="left: {{ w }}%">{{ m.count }}</span>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</div>
+<div class="tip" role="tooltip" hidden></div>
+<script>
+(function(){var tip=document.querySelector('.tip');function show(e,el){tip.textContent=el.dataset.tip;tip.hidden=false;var r=el.getBoundingClientRect();var x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top;tip.style.left=Math.min(x+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y+14)+'px'}
+document.querySelectorAll('.bar[data-tip]').forEach(function(b){b.addEventListener('mousemove',function(e){show(e,b)});b.addEventListener('focus',function(){show(null,b)});['mouseleave','blur'].forEach(function(ev){b.addEventListener(ev,function(){tip.hidden=true})})});})();
+</script>

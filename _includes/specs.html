@@ -1,0 +1,5 @@
+<dl class="specs">
+{% for s in site.data.project.specs %}
+  <div><dt>{{ s.key }}</dt><dd>{{ s.value }}</dd></div>
+{% endfor %}
+</dl>

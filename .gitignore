@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+_incoming/*
+!_incoming/README.txt
+Gemfile.lock
+vendor/

@@ -1,0 +1,5 @@
+<ol class="timeline">
+{% for t in site.data.project.timeline %}
+  <li{% if t.current %} class="current"{% endif %}><div class="tl-when">{{ t.when }}</div><div class="tl-h">{{ t.title }}</div><p>{{ t.text }}</p></li>
+{% endfor %}
+</ol>

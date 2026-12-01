@@ -1,0 +1,6 @@
+{% comment %}Usage: {% include stats.html items=site.data.project.problem_stats %}{% endcomment %}
+<div class="stats">
+{% for s in include.items %}
+  <div class="stat"><div class="stat-n">{{ s.value }}</div>{% if s.unit %}<div class="stat-u">{{ s.unit }}</div>{% endif %}<div class="stat-l">{{ s.label }}</div></div>
+{% endfor %}
+</div>
