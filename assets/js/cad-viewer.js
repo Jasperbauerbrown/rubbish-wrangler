@@ -24,7 +24,12 @@ const SUBSYSTEM_RULES = [
   [/frame|bracket|2020|side ?mount|angle/i, 'frame'],
 ];
 const RENAME = [
-  [/^Im so "tire"d$/i, 'Drive wheel tire'],
+  [/^(Im so "tire"d|Drive Motor Tire)$/i, 'Drive wheel tire'],
+  [/^LW_(Left|Right) Panel$/i, 'Lower side panel ($1)'],
+  [/^UP_(Left|Right) Panel$/i, 'Upper side panel ($1)'],
+  [/^(L|R)_Inner Panel$/i, 'Inner side panel ($1)'],
+  [/^Front$/i, 'Front panel'],
+  [/^Paneling Assembly$/i, 'Body panels'],
   [/^Test Belt$/i, 'Conveyor belt'],
   [/^Center Ramp.*$/i, 'Center ramp section'],
   [/^Brush$/i, 'Sweeper finger (TPU)'],
@@ -38,6 +43,7 @@ const RENAME = [
   [/^2020_45° Angle$|^2020_45Â° Angle$/i, '2020 extrusion 45° brace'],
 ];
 const HIDE = [/^drill jig$/i];          // fixtures that aren't part of the robot
+const PANELS = /^Paneling Assembly/i;   // sub-assembly toggled by "Hide paneling"
 // Parts that spin when "Spin parts" is on: [name regex, axis ('long' | 'short'), speed rad/s]
 const SPIN = [
   [/^Sweeper Assembly/i, 'sweeper', 6],
@@ -62,6 +68,8 @@ export function mount(root) {
   const explode = root.querySelector('.cad-explode');
   const spinBtn = root.querySelector('.cad-spin');
   const resetBtn = root.querySelector('.cad-reset');
+  const panelBtn = root.querySelector('.cad-panels');
+  let panelMeshes = [];
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -188,6 +196,9 @@ export function mount(root) {
     const candidates = [];
     top.traverse((o) => { if (o !== top && o.visible && (/^occurrence of /.test(nm(o)) || /assy|assembly/i.test(nm(o)))) candidates.push(o); });
     for (const [re, mode, speed] of SPIN) for (const o of candidates) if (re.test(clean(nm(o)))) addSpinner(o, mode, speed);
+    // Body panels: hide/show by toggling their meshes (picking already skips invisible meshes).
+    top.traverse((o) => { if (PANELS.test(nm(o))) o.traverse((m) => { if (m.isMesh) panelMeshes.push(m); }); });
+    if (panelBtn && panelMeshes.length) panelBtn.hidden = false;
     p_explode(); // convert explode directions to each part's parent space
     home = { root: rootObj };
     frameModel();
@@ -239,6 +250,13 @@ export function mount(root) {
   spinBtn.addEventListener('click', () => {
     spinning = !spinning; spinBtn.setAttribute('aria-pressed', String(spinning)); clock.getDelta();
   });
+  function setPanels(hide) {
+    for (const m of panelMeshes) m.visible = !hide;
+    if (panelBtn) panelBtn.setAttribute('aria-pressed', String(hide));
+    if (hide && selected && panelMeshes.some((m) => m.userData.part === selected)) { selected = null; showInfo(null); applyLook(); }
+    needsRender = true;
+  }
+  panelBtn?.addEventListener('click', () => setPanels(panelBtn.getAttribute('aria-pressed') !== 'true'));
   resetBtn.addEventListener('click', () => {
     explode.value = 0; explode.dispatchEvent(new Event('input'));
     focusSub = null; selected = null; showInfo(null); applyLook(); if (home) frameModel();
