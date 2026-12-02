@@ -16,7 +16,7 @@ The full CAD assembly. Spin it around, pull it apart with the exploded view, or 
 
 {% include litter-path.html %}
 
-{% include figure.html src="design-cad-cutaway-litter-path.png" class="pad" caption="Side cutaway showing the front caster, TPU-finger sweeper and ramp, inclined conveyor, and rear hub motor." %}
+{% include figure.html src="design-side-light.png" dark="design-side-dark.png" class="pad" caption="Side view with the panels removed, showing the front caster, TPU-finger sweeper and ramp, inclined conveyor, and rear hub motor." %}
 
 ## Key specs
 
@@ -49,14 +49,9 @@ A trash bag hangs on a foldable holder with a magnetic clamp at the rear, so a f
 </div>
 </div>
 
-## Exploded views
+## Inside the robot
 
-<div class="gallery">
-{% include figure.html src="design-exploded-1.png" class="pad" alt="Exploded view of the robot, angle 1" %}
-{% include figure.html src="design-exploded-2.png" class="pad" alt="Exploded view of the robot, angle 2" %}
-{% include figure.html src="design-exploded-3.png" class="pad" alt="Exploded view of the robot, angle 3" %}
-{% include figure.html src="design-exploded-4.png" class="pad" alt="Exploded view of the robot, angle 4" %}
-</div>
+{% include figure.html src="design-panels-off-light.png" dark="design-panels-off-dark.png" class="pad" caption="With the body panels off: the sweeper and ramp at the front, the inclined conveyor and its flights, and the rear swing-arm suspension." %}
 
 ## How the design evolved
 
@@ -67,7 +62,7 @@ post-event cleanup, where speed over a large area matters more than precision. T
 
 <div class="cols">
 {% include figure.html src="evolution-cdr-concept-labeled.png" class="pad" caption="Critical design review concept: enclosed body, two front brushes and a collection basket." %}
-{% include figure.html src="design-cad-frame.png" class="pad" caption="As built: an open extrusion frame with a single sweeper and an internal conveyor." %}
+{% include figure.html src="design-iso-light.png" dark="design-iso-dark.png" class="pad" caption="Current design: a paneled extrusion frame with a single sweeper and an internal conveyor." %}
 </div>
 
 ### Changes since the critical design review

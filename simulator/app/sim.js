@@ -16,8 +16,8 @@ function mulberry32(seed) {
   };
 }
 
-// LiFePO4 8S pack open-circuit voltage vs state of charge (%): flat plateau 25.6-26.4 V.
-const OCV = [[0, 20.0], [5, 22.8], [10, 24.8], [20, 25.6], [50, 26.0], [80, 26.4], [90, 27.2], [100, 29.2]];
+// 36 V (10S) Li-ion e-bike pack open-circuit voltage vs state of charge (%): 28 V empty, 42 V full.
+const OCV = [[0, 28.0], [5, 31.5], [10, 33.0], [20, 34.5], [50, 36.8], [80, 39.4], [90, 40.6], [100, 42.0]];
 export function packOcv(soc) {
   const s = Math.max(0, Math.min(100, soc));
   for (let i = 1; i < OCV.length; i++) {
@@ -41,7 +41,7 @@ export class SimRobot {
   static MAX_SPEED = 1.5;     // m/s at full command
   static LITTER_COUNT = 50;
   static MISS_RATE = 0.12;    // stochastic miss, echoing the 7 Nov field test
-  static CAPACITY_AH = 20;
+  static CAPACITY_AH = 13;
   static ACTIVE = 0.3;        // sweeper/conveyor speed above which they count as "running"
   // Sensor layout in the robot frame (x forward, y left, metres; angle deg CCW from forward).
   static ULTRASONIC = ULTRASONIC; static TOF = TOF; // layouts live in world.js (shared with the dashboard)
@@ -153,9 +153,9 @@ export class SimRobot {
       if (this.path.length > 2000) this.path = this.path.slice(-1000);
     }
     this._stepLitter(dt, v);
-    // battery: charge drawn from the 20 Ah pack (SoC is Ah-based, not voltage-based)
+    // battery: charge drawn from the 13 Ah pack (SoC is Ah-based, not voltage-based); currents are at 36 V
     const fl = Math.abs(this.speed_l) / M, fr = Math.abs(this.speed_r) / M;
-    this.current = 0.6 + 9 * (fl + fr) + 4 * Math.abs(this.sweeper_speed) + 2 * Math.abs(this.conveyor_speed);
+    this.current = 0.4 + 6 * (fl + fr) + 2.7 * Math.abs(this.sweeper_speed) + 1.3 * Math.abs(this.conveyor_speed);
     this.ahUsed = Math.min(SimRobot.CAPACITY_AH, this.ahUsed + this.current * dt / 3600);
   }
 
@@ -174,7 +174,7 @@ export class SimRobot {
   }
 
   soc() { return clamp(100 * (1 - this.ahUsed / SimRobot.CAPACITY_AH), 0, 100); }
-  voltage() { return clamp(packOcv(this.soc()) - this.current * 0.05, 18.0, 29.2); }
+  voltage() { return clamp(packOcv(this.soc()) - this.current * 0.08, 26.0, 42.0); }
 
   /** Distance to first obstacle/wall along a world-frame angle from the chassis centre. */
   _raycast(angDeg, maxD) { return raycast(this.x, this.y, angDeg, maxD); }

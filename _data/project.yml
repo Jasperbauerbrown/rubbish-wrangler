@@ -28,8 +28,8 @@ specs:
   - { key: Drive,   value: "2 rear hub motors, skid steer" }
   - { key: Intake,  value: 500 mm TPU-finger sweeper }
   - { key: Lift,    value: Inclined conveyor to rear bag }
-  - { key: Power,   value: "24 V, 20 Ah LiFePO4" }
-  - { key: Control, value: "Jetson Orin Nano; RC + web UI" }
+  - { key: Power,   value: "36 V, 13 Ah Li-ion (481 Wh)" }
+  - { key: Control, value: "Jetson Orin Nano Super + Arduino Mega; RC" }
 
 timeline:
   - when: Early 2026

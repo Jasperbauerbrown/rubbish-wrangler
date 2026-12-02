@@ -2,24 +2,33 @@
 layout: default
 title: Electrical & controls
 eyebrow: Electrical & controls
-lede: A 24 V LiFePO4 system with motor power and logic kept apart, run by a Jetson Orin Nano and two Arduino Nanos.
+lede: A 36 V lithium-ion system with a two-channel E-stop, run by an NVIDIA Jetson Orin Nano Super and an Arduino Mega.
 permalink: /electrical/
 ---
 
 ## Overview
 
-- **Power:** a 24 V, 20 Ah LiFePO4 pack (2 × 10 Ah in parallel) stores about 480 Wh. A 4-hour shift allows up to 120 W of average draw.
-- **Isolation:** motor power and logic run on separate branches. Bulk capacitors and a 12 V buck-boost regulator keep the Jetson steady through motor transients.
-- **Protection:** every branch is fused, and a hardware E-stop cuts actuator power. A software E-stop or a lost control signal also stops the robot.
-- **Control:** an NVIDIA Jetson Orin Nano directs two Arduino Nanos, one for the drivetrain and one for the collection system. Operators drive it by RC or from a web page over the local network.
-- **Ready for autonomy:** the architecture already includes GPS, a 2D LiDAR, time-of-flight and ultrasonic sensors, an IMU and two cameras.
+- **Power:** a 36 V, 13 Ah lithium-ion e-bike pack stores 481 Wh and runs from 42 V full to 28 V empty. Its battery management system allows 20 A continuous, so the firmware caps combined drive current at 20 A.
+- **Two branches:** a 40 A breaker, which is also the main on/off switch, feeds two branches. A fused 12 V branch powers the Jetson, the amber hazard beacon and the LED strip, and stays on when the E-stop is pressed. The 36 V actuator branch runs through the E-stop to a four-circuit fuse box, with one fuse for each motor driver.
+- **Motors:** two 36 V BLDC hub motors run on ZS-X11H drivers. The conveyor (two 24 V gearmotors in parallel) and the sweeper (one 24 V gearmotor) run on BTS7960 H-bridges. The firmware caps their PWM duty at about 66% so the 24 V motors see about 24 V on the 36 V rail.
+- **Control:** the Jetson runs ROS 2 and sends speed commands over USB serial to an Arduino Mega, which handles the real-time I/O. Today an operator drives the robot with a FlySky RC transmitter; the Mega reads the receiver directly.
+- **Ready for autonomy:** a 2D LiDAR and a GPS module already connect to the Jetson, and a 9-axis IMU connects to the Mega.
 
-## Control architecture
+## Control and signals
 
-{% include figure.html src="electrical-control-architecture.png" class="pad" caption="The Jetson Orin Nano connects to the drivetrain and collection Arduino Nanos, the core sensors and the user interface." %}
+{% include figure.html src="electrical-control-signal.svg" class="pad" caption="The Jetson handles high-level control and sensing. The Arduino Mega reads the RC receiver and IMU and drives the two hub-motor drivers and two H-bridges." %}
 
 ## Power distribution
 
-{% include figure.html src="electrical-core-power.png" class="pad" caption="Core power: the 24 V battery feeds a 12 V buck-boost regulator, then the Jetson, which supplies 5 V, 3.3 V and USB rails for the sensors and controllers." %}
+{% include figure.html src="electrical-power-distribution.svg" class="pad" caption="Battery to motors: the 12 V logic branch stays powered when the E-stop is pressed. The 36 V actuator branch is cut by the E-stop and split through one fuse per motor driver." %}
 
-{% include figure.html src="electrical-subsystem-power.png" class="pad narrow" caption="Subsystem power: the battery runs through the E-stop to the BLDC drive-motor drivers and the collection motor driver." %}
+## E-stop and safety
+
+The E-stop has two channels:
+
+1. **Power.** A battery-disconnect switch cuts the 36 V actuator rail. The computers, hazard beacon and lights stay on.
+2. **Sense.** A voltage divider after the switch lets the Mega read the rail. If the rail is dead while motion is commanded, the firmware treats it as a fault and disables every output. This catches a blown fuse, a loose terminal or a battery cutoff as well as a pressed E-stop.
+
+Pull-down resistors on every motor-driver logic input keep the drivers off while the Mega boots or resets.
+
+{% include figure.html src="electrical-estop-safety.svg" class="pad" caption="The two-channel E-stop and the fault response of each protection layer." %}

@@ -210,16 +210,16 @@ test('battery SoC falls with load (more load, faster) and is clamped', () => {
   const full = fresh(); assert.equal(full.soc(), 100);
 });
 
-test('battery voltage follows LiFePO4 curve, SoC independent of voltage', () => {
-  assert.equal(packOcv(100), 29.2);
-  assert.equal(packOcv(0), 20.0);
-  for (const soc of [25, 40, 50, 60, 75]) {
-    const v = packOcv(soc);
-    assert.ok(v >= 25.6 && v <= 26.4, soc + '% -> ' + v);
-  }
+test('battery voltage follows 36 V Li-ion curve (28-42 V), SoC independent of voltage', () => {
+  assert.equal(packOcv(100), 42.0);
+  assert.equal(packOcv(0), 28.0);
+  let prev = 0;
+  for (let soc = 0; soc <= 100; soc += 5) { const v = packOcv(soc); assert.ok(v > prev, soc + '% -> ' + v); prev = v; }
+  assert.ok(Math.abs(packOcv(50) - 36.8) < 0.01);
   const s = fresh(); s.step(0.02);
   const v = s.telemetry().battery.v;
-  assert.ok(v > 27 && v <= 29.2);
+  assert.ok(v > 40 && v <= 42.0);
+  assert.equal(s.telemetry().battery.capacity_ah, 13);
 });
 
 test('telemetry has all original contract keys', () => {
@@ -285,4 +285,12 @@ test('WebSocketTransport fails gracefully with no server', async () => {
   t.stop();
   assert.ok(st.includes('disconnected'), st.join());
   assert.doesNotThrow(() => t.send({ type: 'drive', l: 0, r: 0 }));
+});
+
+test('full-load current stays under the 20 A BMS / firmware drive cap', () => {
+  const s = fresh();
+  s.command({ type: 'sweeper', speed: 1 }); s.command({ type: 'conveyor', speed: 1 });
+  s.command({ type: 'drive', l: 1, r: -1 }); run(s, 5);
+  const a = s.telemetry().battery.a;
+  assert.ok(a > 10 && a <= 20, 'current ' + a);
 });

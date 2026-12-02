@@ -7,7 +7,7 @@ permalink: /simulator/
 description: An in-browser simulator of the Rubbish Wrangler litter robot with drive controls, litter collection and sensor views.
 ---
 
-This is a **simulation**. It runs entirely in your browser and shows the sensors we plan to use for autonomy: a 2D LiDAR, time-of-flight and ultrasonic rangefinders, an IMU, GPS and cameras. It is not live data from the robot. The field, obstacles and litter are made up, but the frame size (0.7 m by 0.9 m), the 0.5 m collection width and the 24 V, 20 Ah LiFePO4 battery match the real build.
+This is a **simulation**. It runs entirely in your browser and shows the sensors we plan to use for autonomy: a 2D LiDAR, time-of-flight and ultrasonic rangefinders, an IMU, GPS and cameras. It is not live data from the robot. The field, obstacles and litter are made up, but the frame size (0.7 m by 0.9 m), the 0.5 m collection width and the 36 V, 13 Ah lithium-ion battery match the real build.
 
 <style>
   .sim-frame { width: 100%; height: 80vh; min-height: 560px; max-height: 1000px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); display: block; }

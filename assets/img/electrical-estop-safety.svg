@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1500" height="950" fill="#FFFFFF"/>
+<text x="30" y="38" font-size="26" font-weight="bold" text-anchor="start" fill="#1B2631">Trashbot E-stop / safety circuit</text>
+<text x="30" y="78" font-size="16" font-weight="bold" text-anchor="start" fill="#566573">A  Power path and two-channel E-stop</text>
+<rect x="575" y="90" width="500" height="165" rx="10" fill="#FEF5E7" stroke="#E67E22" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="587" y="112" font-size="14" font-weight="bold" text-anchor="start" fill="#B9770E">DE-ENERGISED when E-stop is pressed</text>
+<rect x="385" y="655" width="1095" height="270" rx="10" fill="#EAFAF1" stroke="#27AE60" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="400" y="676" font-size="14" font-weight="bold" text-anchor="start" fill="#1E8449">REMAINS POWERED when E-stop is pressed (12 V logic / accessory branch)</text>
+<polyline points="175,180 205,180" fill="none" stroke="#C0392B" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="340,180 372,180" fill="none" stroke="#C0392B" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="372,180 435,180" fill="none" stroke="#C0392B" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="372,180 372,720 410,720" fill="none" stroke="#C0392B" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="372" cy="180" r="5" fill="#C0392B"/>
+<polyline points="505,180 600,180" fill="none" stroke="#E67E22" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="720,180 765,180" fill="none" stroke="#E67E22" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="925,180 950,180" fill="none" stroke="#E67E22" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="440" cy="180" r="5" fill="#fff" stroke="#2C3E50" stroke-width="2.5"/><circle cx="500" cy="180" r="5" fill="#fff" stroke="#2C3E50" stroke-width="2.5"/>
+<line x1="440" y1="180" x2="490" y2="148" stroke="#2C3E50" stroke-width="3.5"/>
+<g stroke="#E00000" stroke-width="3.5"><line x1="462" y1="172" x2="478" y2="188"/><line x1="478" y1="172" x2="462" y2="188"/></g>
+<text x="470" y="128" font-size="14" font-weight="bold" text-anchor="middle" fill="#C00000">CH1 CUT POINT</text>
+<text x="470" y="216" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">E-STOP</text>
+<text x="470" y="235" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">Nilight disconnect</text>
+<rect x="600" y="172" width="120" height="16" rx="3" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="660" y="163" font-size="14" font-weight="bold" text-anchor="middle" fill="#B9770E">36 V actuator rail</text>
+<rect x="30" y="135" width="145" height="90" rx="8" fill="#FADBD8" stroke="#922B21" stroke-width="2"/>
+<text x="102.5" y="156.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">Battery</text>
+<text x="102.5" y="175.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">36 V 13 Ah Li-ion</text>
+<text x="102.5" y="194.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">28–42 V</text>
+<text x="102.5" y="213.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">BMS 50 A trip</text>
+<rect x="205" y="144" width="135" height="72" rx="8" fill="#FADBD8" stroke="#922B21" stroke-width="2"/>
+<text x="272.5" y="165.5" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">40 A breaker</text>
+<text x="272.5" y="184.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">ANJOSHI CBW040A</text>
+<text x="272.5" y="203.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">lever = ON/OFF</text>
+<rect x="765" y="125" width="160" height="110" rx="8" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="845.0" y="146.5" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">4-circuit fuse box</text>
+<text x="845.0" y="165.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">F1 Left drive 20 A</text>
+<text x="845.0" y="184.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">F2 Right drive 20 A</text>
+<text x="845.0" y="203.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">F3 Conveyor 20 A</text>
+<text x="845.0" y="222.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">F4 Sweeper 10 A</text>
+<rect x="950" y="125" width="115" height="110" rx="8" fill="#EAEDED" stroke="#566573" stroke-width="2"/>
+<text x="1007.5" y="150" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">4 motor</text>
+<text x="1007.5" y="169" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">drivers</text>
+<text x="1007.5" y="192" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">2× ZS-X11H</text>
+<text x="1007.5" y="211" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">2× HW-039</text>
+<text x="395" y="290" font-size="14" font-weight="bold" text-anchor="start" fill="#1F618D">CH2 SENSE (voltage divider)</text>
+<polyline points="660,188 660,275" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="660,275 670,284.6666666666667 650,294.3333333333333 670,304.0 650,313.6666666666667 670,323.3333333333333 660,333" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="660,333 660,385" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="660" cy="360" r="5" fill="#2E86C1"/>
+<polyline points="660,385 670,394.6666666666667 650,404.3333333333333 670,414.0 650,423.6666666666667 670,433.3333333333333 660,443" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="660,443 660,465" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#2C3E50" stroke-width="2.5"><line x1="646" y1="465" x2="674" y2="465"/><line x1="651" y1="471" x2="669" y2="471"/><line x1="656" y1="477" x2="664" y2="477"/></g>
+<text id="r_top" x="682" y="309" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">R_top 10 kΩ</text>
+<text id="r_bot" x="682" y="419" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">R_bot 2.2 kΩ</text>
+<text id="vdiv_note" x="395" y="322" font-size="14" fill="#1B2631"><tspan x="395" dy="0">Vout = Vrail × 2.2/12.2</tspan><tspan x="395" dy="19">42 V → 7.6 V</tspan><tspan x="395" dy="19">36 V → 6.5 V</tspan><tspan x="395" dy="19">28 V → 5.0 V</tspan></text>
+<polyline points="660,360 900,360" fill="none" stroke="#2E86C1" stroke-width="2" stroke-linejoin="round"/>
+<text x="780" y="352" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F618D">to Mega A__</text>
+<rect x="900" y="300" width="170" height="96" rx="8" fill="#D5F5E3" stroke="#1E8449" stroke-width="2"/>
+<text x="985.0" y="324.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">Arduino Mega 2560</text>
+<text x="985.0" y="343.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">analog in A__ (TBD)</text>
+<text x="985.0" y="362.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">stays powered,</text>
+<text x="985.0" y="381.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">via Jetson USB</text>
+<text x="410" y="495" font-size="14" font-weight="bold" text-anchor="start" fill="#1F618D">Pull-down concept (one representative input)</text>
+<rect x="410" y="504" width="210" height="54" rx="8" fill="#D6EAF8" stroke="#1F618D" stroke-width="2"/>
+<text x="515.0" y="526.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">Driver logic input</text>
+<text x="515.0" y="545.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">e.g. ZS-X11H EN</text>
+<polyline points="940,396 940,531 620,531" fill="none" stroke="#2E86C1" stroke-width="2" stroke-linejoin="round"/>
+<text x="948" y="480" font-size="14" font-weight="normal" text-anchor="start" fill="#1F618D">logic out</text>
+<circle cx="740" cy="531" r="5" fill="#2E86C1"/>
+<polyline points="740,531 740,553" fill="none" stroke="#2E86C1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="740,553 750,561.3333333333334 730,569.6666666666666 750,578.0 730,586.3333333333334 750,594.6666666666666 740,603" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="740,603 740,622" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#2C3E50" stroke-width="2.5"><line x1="726" y1="622" x2="754" y2="622"/><line x1="731" y1="628" x2="749" y2="628"/><line x1="736" y1="634" x2="744" y2="634"/></g>
+<text x="722" y="582" font-size="14" font-weight="bold" text-anchor="end" fill="#1B2631">10 kΩ pull-down</text>
+<text x="775" y="570" font-size="14" fill="#1B2631"><tspan x="775">On every driver logic input (ZS-X11H</tspan><tspan x="775" dy="19">EN/BRK/REV/SPD, HW-039 EN/PWM) —</tspan><tspan x="775" dy="19">floating Mega pins during reset</tspan><tspan x="775" dy="19">= drivers disabled</tspan></text>
+<polyline points="1050,396 1050,692" fill="none" stroke="#8E44AD" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1042" y="646" font-size="14" font-weight="normal" text-anchor="end" fill="#6C3483">USB (power + data)</text>
+<polyline points="490,720 540,720" fill="none" stroke="#C0392B" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="730,720 790,720" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="870,720 900,720" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linejoin="round"/>
+<rect x="410" y="702" width="80" height="36" rx="5" fill="#fff" stroke="#922B21" stroke-width="2.5"/>
+<text x="450" y="726" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">15 A</text>
+<text x="450" y="758" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">inline fuse</text>
+<rect x="790" y="702" width="80" height="36" rx="5" fill="#fff" stroke="#922B21" stroke-width="2.5"/>
+<text x="830" y="726" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">10 A</text>
+<text x="830" y="758" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">inline fuse</text>
+<rect x="540" y="692" width="190" height="56" rx="8" fill="#FCF3CF" stroke="#9A7D0A" stroke-width="2"/>
+<text x="635.0" y="715.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">48 → 12 V buck</text>
+<text x="635.0" y="734.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">non-isolated · 48 V-rated input</text>
+<polyline points="900,720 900,885" fill="none" stroke="#D4AC0D" stroke-width="5" stroke-linejoin="round"/>
+<text x="888" y="805" font-size="14" font-weight="bold" text-anchor="end" fill="#9A7D0A">12 V rail</text>
+<polyline points="900,720 960,720" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="900,805 960,805" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="900,885 960,885" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linejoin="round"/>
+<rect x="960" y="692" width="280" height="56" rx="8" fill="#FCF3CF" stroke="#9A7D0A" stroke-width="2"/>
+<text x="1100.0" y="715.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">Jetson Orin Nano Super</text>
+<text x="1100.0" y="734.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">main computer · barrel jack</text>
+<rect x="960" y="777" width="280" height="56" rx="8" fill="#FCF3CF" stroke="#9A7D0A" stroke-width="2"/>
+<text x="1100.0" y="800.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">Amber hazard beacon</text>
+<text x="1100.0" y="819.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">12–24 V · own toggle switch</text>
+<rect x="960" y="857" width="200" height="56" rx="8" fill="#FCF3CF" stroke="#9A7D0A" stroke-width="2"/>
+<text x="1060.0" y="880.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">12 → 5 V buck</text>
+<text x="1060.0" y="899.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">feeds LED strip</text>
+<polyline points="1160,885 1230,885" fill="none" stroke="#27AE60" stroke-width="4" stroke-linejoin="round"/>
+<rect x="1230" y="857" width="240" height="56" rx="8" fill="#D5F5E3" stroke="#1E8449" stroke-width="2"/>
+<text x="1350.0" y="880.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2631">WS2812B LED strip</text>
+<text x="1350.0" y="899.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1B2631">data from Mega (pin TBD)</text>
+<rect x="30" y="268" width="315" height="285" rx="8" fill="#fff" stroke="#AAB7B8" stroke-width="1.5"/>
+<text x="44" y="292" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">Legend</text>
+<line x1="44" y1="316" x2="84" y2="316" stroke="#C0392B" stroke-width="6"/>
+<text x="96" y="321" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">36 V battery / main (pre-E-stop)</text>
+<line x1="44" y1="343" x2="84" y2="343" stroke="#E67E22" stroke-width="4"/>
+<text x="96" y="348" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">36 V actuator rail (post-E-stop)</text>
+<line x1="44" y1="370" x2="84" y2="370" stroke="#D4AC0D" stroke-width="4"/>
+<text x="96" y="375" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">12 V</text>
+<line x1="44" y1="397" x2="84" y2="397" stroke="#27AE60" stroke-width="4"/>
+<text x="96" y="402" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">5 V</text>
+<line x1="44" y1="424" x2="84" y2="424" stroke="#2C3E50" stroke-width="3"/>
+<text x="96" y="429" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Ground (star point at battery −)</text>
+<line x1="44" y1="451" x2="84" y2="451" stroke="#2E86C1" stroke-width="2"/>
+<text x="96" y="456" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Logic / PWM signal</text>
+<line x1="44" y1="478" x2="84" y2="478" stroke="#8E44AD" stroke-width="2.5"/>
+<text x="96" y="483" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">USB serial / data</text>
+<rect x="44" y="497" width="40" height="16" fill="#FEF5E7" stroke="#E67E22" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="96" y="510" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">De-energised by E-stop</text>
+<rect x="44" y="524" width="40" height="16" fill="#EAFAF1" stroke="#27AE60" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="96" y="537" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Remains powered</text>
+<rect x="1095" y="90" width="390" height="515" rx="8" fill="#fff" stroke="#566573" stroke-width="2"/>
+<text x="1110" y="116" font-size="16" font-weight="bold" text-anchor="start" fill="#566573">B  Fault response by layer</text>
+<text x="1110" y="144" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">40 A main breaker</text>
+<text x="1110" y="163" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Overcurrent on main feed; lever is main switch</text>
+<line x1="1110" y1="178" x2="1470" y2="178" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="198" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">Branch fuses F1–F4</text>
+<text x="1110" y="217" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Short or overload in one driver circuit</text>
+<line x1="1110" y1="232" x2="1470" y2="232" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="252" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">BMS 50 A trip</text>
+<text x="1110" y="271" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Battery-side overcurrent protection</text>
+<line x1="1110" y1="286" x2="1470" y2="286" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="306" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">E-stop ch1 (power)</text>
+<text x="1110" y="325" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Operator cuts all actuator power</text>
+<line x1="1110" y1="340" x2="1470" y2="340" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="360" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">E-stop ch2 (sense)</text>
+<text x="1110" y="379" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Detects E-stop pressed, blown fuse, loose</text>
+<text x="1110" y="398" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">terminal, or BMS cutoff. Rail dead while</text>
+<text x="1110" y="417" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">motion commanded = fault: firmware</text>
+<text x="1110" y="436" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">disables all outputs</text>
+<line x1="1110" y1="451" x2="1470" y2="451" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="471" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">10 kΩ pull-downs</text>
+<text x="1110" y="490" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Boot/reset safety: floating Mega pins</text>
+<text x="1110" y="509" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">leave drivers disabled</text>
+<line x1="1110" y1="524" x2="1470" y2="524" stroke="#D5D8DC" stroke-width="1.5"/>
+<text x="1110" y="544" font-size="14" font-weight="bold" text-anchor="start" fill="#1B2631">Firmware limits</text>
+<text x="1110" y="563" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">Drive current capped at ≤ 20 A</text>
+<text x="1110" y="582" font-size="14" font-weight="normal" text-anchor="start" fill="#1B2631">HW-039 PWM capped at ~66 % (24 V motors)</text>
+<text x="1480" y="942" font-size="14" font-weight="normal" text-anchor="end" fill="#566573">Trashbot — Final Design — Rev A — 2026-12</text>
+</svg>

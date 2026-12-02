@@ -1,10 +1,11 @@
 {% comment %}
-Usage: {% include figure.html src="design-exploded-1.png" caption="..." alt="..." %}
+Usage: {% include figure.html src="design-side-light.png" caption="..." alt="..." %}
+Optional: dark="design-side-dark.png" swaps in a dark-mode version of the image.
 Images live in assets/img/. Click opens the full-size image.
 {% endcomment %}
-<figure class="fig{% if include.class %} {{ include.class }}{% endif %}">
+<figure class="fig{% if include.class %} {{ include.class }}{% endif %}{% if include.dark %} has-dark{% endif %}">
   <a href="{{ '/assets/img/' | append: include.src | relative_url }}" target="_blank" rel="noopener">
-    <img src="{{ '/assets/img/' | append: include.src | relative_url }}" alt="{{ include.alt | default: include.caption }}" loading="lazy">
+    {% if include.dark %}<picture><source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/img/' | append: include.dark | relative_url }}">{% endif %}<img src="{{ '/assets/img/' | append: include.src | relative_url }}" alt="{{ include.alt | default: include.caption }}" loading="lazy">{% if include.dark %}</picture>{% endif %}
   </a>
   {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
 </figure>

@@ -368,7 +368,7 @@ function drawSensors(now) {
   g('Drivers and power');
   r('drivers L / R enabled', `${tel.motors.left.enabled} / ${tel.motors.right.enabled}`);
   const b = tel.battery;
-  r('pack (24 V LiFePO4, 8S 20 Ah)', `${f(b.v)} V, ${f(b.soc, 1)}%`);
+  r('pack (36 V Li-ion, 10S 13 Ah)', `${f(b.v)} V, ${f(b.soc, 1)}%`);
   if (b.a != null) r('current draw', `${f(b.a, 1)} A`);
   $('sensors').innerHTML = rows.join('');
 }

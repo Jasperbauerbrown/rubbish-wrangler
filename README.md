@@ -26,6 +26,7 @@ Put the file in `assets/img/`, then add this to the page:
 ```
 
 Add `class="pad"` for CAD renders and diagrams with white backgrounds.
+Add `dark="my-image-dark.png"` to swap in a dark-mode version (used for the Onshape light/dark renders).
 
 ## Local preview
 
