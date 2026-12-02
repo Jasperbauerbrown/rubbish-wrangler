@@ -29,7 +29,7 @@ specs:
   - { key: Intake,  value: 500 mm TPU-finger sweeper }
   - { key: Lift,    value: Inclined conveyor to rear bag }
   - { key: Power,   value: "36 V, 13 Ah Li-ion (481 Wh)" }
-  - { key: Control, value: "Jetson Orin Nano Super + Arduino Mega; RC" }
+  - { key: Control, value: "Jetson Orin Nano Super + Arduino Mega; RC + web UI" }
 
 timeline:
   - when: Early 2026

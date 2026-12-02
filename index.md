@@ -21,7 +21,7 @@ instead of reaching for it, so it can clear a whole field or parking lot quickly
 - **Collects** with a 500 mm spinning sweeper, a ramp and an inclined conveyor into a rear trash bag
 - **Drives** on two rear hub motors with skid steering, on grass and pavement
 - **Runs** on a 36 V, 13 Ah lithium-ion battery
-- **Thinks** with an NVIDIA Jetson Orin Nano Super and an Arduino Mega. It is driven by RC, with an architecture ready for autonomy
+- **Thinks** with an NVIDIA Jetson Orin Nano Super and an Arduino Mega. It is driven by RC or a web interface, with an architecture ready for autonomy
 - **Field-tested** at a CSU tailgate, where it collected 85% of litter after one on-site adjustment
 
 </div>

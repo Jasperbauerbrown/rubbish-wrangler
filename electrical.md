@@ -11,7 +11,7 @@ permalink: /electrical/
 - **Power:** a 36 V, 13 Ah lithium-ion e-bike pack stores 481 Wh and runs from 42 V full to 28 V empty. Its battery management system allows 20 A continuous, so the firmware caps combined drive current at 20 A.
 - **Two branches:** a 40 A breaker, which is also the main on/off switch, feeds two branches. A fused 12 V branch powers the Jetson, the amber hazard beacon and the LED strip, and stays on when the E-stop is pressed. The 36 V actuator branch runs through the E-stop to a four-circuit fuse box, with one fuse for each motor driver.
 - **Motors:** two 36 V BLDC hub motors run on ZS-X11H drivers. The conveyor (two 24 V gearmotors in parallel) and the sweeper (one 24 V gearmotor) run on BTS7960 H-bridges. The firmware caps their PWM duty at about 66% so the 24 V motors see about 24 V on the 36 V rail.
-- **Control:** the Jetson runs ROS 2 and sends speed commands over USB serial to an Arduino Mega, which handles the real-time I/O. Today an operator drives the robot with a FlySky RC transmitter; the Mega reads the receiver directly.
+- **Control:** the Jetson runs ROS 2 and sends speed commands over USB serial to an Arduino Mega, which handles the real-time I/O. Operators drive it with a FlySky RC transmitter, which the Mega reads directly, or from a web interface served by the robot. The web interface also shows live telemetry, has a software E-stop and a bench mode, and accepts a gamepad plugged into the device viewing it.
 - **Ready for autonomy:** a 2D LiDAR and a GPS module already connect to the Jetson, and a 9-axis IMU connects to the Mega.
 
 ## Control and signals
