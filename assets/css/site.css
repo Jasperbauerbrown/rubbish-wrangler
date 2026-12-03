@@ -212,3 +212,43 @@ a { color: var(--green-ink); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cad-stage { background: radial-gradient(ellipse at 50% 35%, #2A332F 0%, #161D1A 100%); } :root:not([data-theme="light"]) .cad-status { color: #A4AEA7; } }
 :root[data-theme="dark"] .cad-stage { background: radial-gradient(ellipse at 50% 35%, #2A332F 0%, #161D1A 100%); }
 .cad-status[hidden] { display: none; }
+
+/* Slideshow (_includes/slideshow.html, assets/js/slideshow.js) */
+.ss { position: relative; margin: 20px 0 8px; background: #0B0F0D; border-radius: var(--radius); overflow: hidden; color: #fff; outline: none; }
+.ss:focus-visible { box-shadow: 0 0 0 3px var(--gold); }
+.ss-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; }
+.ss-slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.ss-slide.on { opacity: 1; visibility: visible; z-index: 1; transition: opacity .7s ease; }
+.ss-slide::before { content: ""; position: absolute; inset: -40px; background: var(--ss-bg, none) center / cover no-repeat; filter: blur(28px) brightness(.45) saturate(1.1); }
+.ss-slide img, .ss-slide video { position: relative; width: 100%; height: 100%; max-width: none; object-fit: contain; display: block; background: transparent; }
+.ss-slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 40px 20px 14px; font-size: 16px; line-height: 1.4;
+  background: linear-gradient(transparent, rgba(0,0,0,.72)); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.ss-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #9AA39D; font-size: 18px; }
+.ss-bar { position: relative; display: flex; align-items: center; gap: 4px; padding: 8px 10px; background: #0B0F0D; }
+.ss-progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.12); }
+.ss-progress span { display: block; height: 100%; width: 0; background: var(--gold); }
+.ss-bar button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+.ss-bar button:hover, .ss-bar button:focus-visible { background: rgba(255,255,255,.12); outline: none; }
+.ss-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ss-play .i-play, .ss-paused .ss-play .i-pause, .ss-fs .i-exit, .ss-fs-on .ss-fs .i-enter { display: none; }
+.ss-paused .ss-play .i-play, .ss-fs-on .ss-fs .i-exit { display: block; }
+.ss-play .i-play path { fill: currentColor; }
+.ss-count { margin-left: 6px; font-size: 14px; color: #C9D1CB; font-variant-numeric: tabular-nums; }
+.ss-fs { margin-left: auto; }
+.ss-single .ss-prev, .ss-single .ss-next, .ss-single .ss-play, .ss-single .ss-count, .ss-single .ss-progress { display: none; }
+.ss-none .ss-bar { display: none; }
+/* Full screen (API or CSS fallback) and expo: media fills the screen, controls float and auto-hide. */
+.ss:fullscreen, .ss.ss-max, .ss.ss-expo { position: fixed; inset: 0; z-index: 100; margin: 0; border-radius: 0; width: 100vw; height: 100vh; height: 100dvh; background: #000; }
+.ss:fullscreen .ss-stage, .ss.ss-max .ss-stage, .ss.ss-expo .ss-stage { aspect-ratio: auto; height: 100%; }
+.ss:fullscreen .ss-bar, .ss.ss-max .ss-bar, .ss.ss-expo .ss-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 14px 18px; background: linear-gradient(transparent, rgba(0,0,0,.6)); transition: opacity .4s; }
+.ss:fullscreen figcaption, .ss.ss-max figcaption, .ss.ss-expo figcaption { padding: 60px 6vw 90px; font-size: clamp(18px, 2.2vw, 34px); }
+.ss.ss-idle { cursor: none; }
+.ss.ss-idle .ss-bar { opacity: 0; pointer-events: none; }
+.ss.ss-idle.ss-paused .ss-bar { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .ss-slide, .ss-slide.on { transition: none; } }
+/* Expo page */
+body.expo-page { margin: 0; background: #000; overflow: hidden; }
+.expo-tag { position: fixed; left: 24px; top: 20px; z-index: 101; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 12px;
+  background: rgba(0,0,0,.45); color: #fff; font: 600 clamp(15px, 1.4vw, 22px)/1.25 "Segoe UI", system-ui, sans-serif; backdrop-filter: blur(6px); pointer-events: none; }
+.expo-tag small { display: block; font-weight: 400; opacity: .8; font-size: .78em; }
+.expo-tag .brand-mark { width: 30px; height: 30px; flex: none; }

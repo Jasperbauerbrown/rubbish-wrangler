@@ -1,0 +1,45 @@
+{%- comment -%}
+Photo/video slideshow. Every image or video in assets/slides/ is included automatically, sorted by filename
+(prefix names with 01-, 02-, … to set the order). Optional captions and timings: _data/slides.yml.
+Prepare raw phone media first with tools/media/prepare_slides.py (resizes, strips GPS, makes video posters).
+Params: mode="expo" for the full-screen expo page; title="…" renders an <h2> above it (inline mode only).
+Renders nothing (inline mode) when there are no slides.
+{%- endcomment -%}
+{%- assign exts = ".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm" | split: "," -%}
+{%- assign vexts = ".mp4,.webm" | split: "," -%}
+{%- assign all = site.static_files | where_exp: "f", "f.path contains '/assets/slides/'" | sort: "path" -%}
+{%- assign posters = "" -%}
+{%- for f in all -%}{%- if f.name contains ".poster." -%}{%- assign posters = posters | append: "|" | append: f.path -%}{%- endif -%}{%- endfor -%}
+{%- assign media = "" | split: "" -%}
+{%- for f in all -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- unless f.name contains ".poster." -%}{%- if exts contains ext -%}{%- assign media = media | push: f -%}{%- endif -%}{%- endunless -%}
+{%- endfor -%}
+{%- if media.size > 0 or include.mode == "expo" -%}
+{%- if include.title and include.mode != "expo" %}
+<h2>{{ include.title }}</h2>
+{%- endif %}
+<div class="ss{% if include.mode == 'expo' %} ss-expo{% endif %}" data-ss data-mode="{{ include.mode | default: 'inline' }}" data-seconds="{{ include.seconds | default: 6 }}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos and videos of Rubbish Wrangler">
+<div class="ss-stage">
+{%- for f in media -%}
+{%- assign ext = f.extname | downcase -%}
+{%- assign meta = site.data.slides | where: "file", f.name | first -%}
+{%- assign poster = f.path | replace: f.extname, ".poster.jpg" -%}
+<figure class="ss-slide" data-type="{% if vexts contains ext %}video{% else %}image{% endif %}" data-src="{{ f.path | relative_url }}"{% if posters contains poster %} data-poster="{{ poster | relative_url }}"{% endif %}{% if meta.seconds %} data-seconds="{{ meta.seconds }}"{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ media.size }}">
+{%- if vexts contains ext %}<video muted playsinline preload="none" disablepictureinpicture></video>{% else %}<img alt="{{ meta.alt | default: meta.caption | escape }}" decoding="async">{% endif -%}
+{%- if meta.caption %}<figcaption>{{ meta.caption }}</figcaption>{% endif -%}
+</figure>
+{%- endfor -%}
+{%- if media.size == 0 %}<p class="ss-empty">No slides yet. Add photos and videos to <code>assets/slides/</code>.</p>{% endif %}
+</div>
+<div class="ss-bar">
+<div class="ss-progress" aria-hidden="true"><span></span></div>
+<button type="button" class="ss-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="ss-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 5l12 7-12 7z"/></svg></button>
+<button type="button" class="ss-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<span class="ss-count" aria-live="polite"></span>
+<button type="button" class="ss-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-enter"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-exit"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+</div>
+</div>
+<script type="module" src="{{ '/assets/js/slideshow.js' | relative_url }}"></script>
+{%- endif -%}

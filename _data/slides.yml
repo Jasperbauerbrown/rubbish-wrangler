@@ -1,0 +1,9 @@
+# Optional captions and timings for the slideshow (home page and /expo/).
+# Every image/video in assets/slides/ is shown automatically, sorted by filename; it doesn't need an entry here.
+# Use the output file name (after tools/media/prepare_slides.py), e.g.:
+#
+# - file: 01-first-drive.mp4
+#   caption: First drive on the finished chassis.
+# - file: 02-team-wiring.jpg
+#   caption: Wiring the power distribution board.
+#   seconds: 8          # photos: how long to show it (default 6); videos: stop after this many seconds

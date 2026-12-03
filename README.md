@@ -56,3 +56,19 @@ Part labels and subsystem colors come from the Onshape part names. Tidy names or
 - `transport.js`: chooses where telemetry comes from. The default is the in-browser sim; `?ws=ws://host:8765/ws` connects to the `trashbot-control` FastAPI server (or the real robot bridge) using the same JSON contract.
 
 Tests: `cd tools/sim-tests && node --test`.
+
+## Slideshow media
+
+Drop raw phone photos and videos into `_incoming/slides/` (git-ignored; see the README.txt there). Prefix names with `01-`, `02-`... to set slide order. Then, from anywhere:
+
+```
+python tools/media/prepare_slides.py [inputs...] [--out assets/slides] [--force] [--max-seconds N]
+```
+
+With no inputs it processes everything in `_incoming/slides/`. Output goes flat into `assets/slides/`: `<slug>.jpg` for images (max 1920 px, progressive, all EXIF/GPS stripped) and `<slug>.mp4` plus `<slug>.poster.jpg` for videos (H.264, 1080p max, 30 fps max, no audio, metadata stripped, faststart). Up-to-date outputs are skipped unless `--force`. Two inputs with the same slug is an error. Commit the outputs, not the originals.
+
+Dependencies: Python 3 with `Pillow` and `pillow-heif` (`python -m pip install --user Pillow pillow-heif`; needed for HEIC), and ffmpeg/ffprobe for video (`winget install --id Gyan.FFmpeg -e`; found on PATH or in the WinGet folders). Tests: `python -m unittest discover tools/media`.
+
+Everything in `assets/slides/` appears automatically, in filename order, in the home page slideshow ("See it in action"; hidden while the folder is empty) and on the expo page. To add captions or change how long a photo shows, edit `_data/slides.yml`.
+
+**Expo monitor:** open `/rubbish-wrangler/expo/`, then click once or press **F** for full screen (or use the browser's F11). The page loops forever and keeps the screen awake. Controls hide after a few seconds idle. Keys: ←/→ step, Space pauses. `?s=8` sets the seconds per photo (default 6). Videos always play to the end.

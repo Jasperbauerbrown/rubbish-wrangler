@@ -32,6 +32,8 @@ instead of reaching for it, so it can clear a whole field or parking lot quickly
 </div>
 </div>
 
+{% include slideshow.html title="See it in action" %}
+
 ## How it works
 
 {% include litter-path.html %}

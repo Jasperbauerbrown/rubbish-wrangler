@@ -3,5 +3,9 @@ _site/
 .jekyll-metadata
 _incoming/*
 !_incoming/README.txt
+!_incoming/slides/
+_incoming/slides/*
+!_incoming/slides/README.txt
 Gemfile.lock
 /vendor/
+__pycache__/
