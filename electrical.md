@@ -31,4 +31,6 @@ The E-stop has two channels:
 
 Pull-down resistors on every motor-driver logic input keep the drivers off while the Mega boots or resets.
 
+A 1000 µF hold-up capacitor on the 12 V rail keeps the Jetson running when the E-stop is released. Closing the switch charges the motor drivers' input capacitors, and that inrush briefly pulls down the battery voltage. In testing, the 12 V converter's output sagged long enough to shut the Jetson off; the capacitor rides through the dip.
+
 {% include figure.html src="electrical-estop-safety.svg" class="pad" caption="The two-channel E-stop and the fault response of each protection layer." %}
