@@ -27,6 +27,11 @@ const instTris = () => root.listNodes().reduce((s, n) => {
 
 console.log('in: meshes', root.listMeshes().length, 'prims', root.listMeshes().reduce((s, m) => s + m.listPrimitives().length, 0), 'unique tris', tris(), 'drawn tris', instTris());
 
+// Onshape writes appearance colors as sRGB, but glTF baseColorFactor is linear: convert so the
+// viewer matches Onshape (otherwise every color renders washed out).
+const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+for (const m of root.listMaterials()) { const [r, g, b, a] = m.getBaseColorFactor(); m.setBaseColorFactor([toLinear(r), toLinear(g), toLinear(b), a]); }
+
 await doc.transform(dedup(), prune(), weld());
 
 // Per-mesh simplify: heavier meshes (vendor parts like the KP001 pillow block) get a looser error bound.

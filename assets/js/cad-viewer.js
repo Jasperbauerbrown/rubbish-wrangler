@@ -29,6 +29,7 @@ const RENAME = [
   [/^UP_(Left|Right) Panel$/i, 'Upper side panel ($1)'],
   [/^(L|R)_Inner Panel$/i, 'Inner side panel ($1)'],
   [/^Front$/i, 'Front panel'],
+  [/^Back$/i, 'Back panel'],
   [/^Paneling Assembly$/i, 'Body panels'],
   [/^Test Belt$/i, 'Conveyor belt'],
   [/^Center Ramp.*$/i, 'Center ramp section'],
